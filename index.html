@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern live weather dashboard with current conditions and a five-day forecast.">
+    <title>WeatherNow - Live Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <h2>WEATHERNOW</h2>
+                <p>Live Weather. Always.</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-link active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="#weather-details" class="nav-link">
+                    <span>◫</span> Maps
+                </a>
+
+                <a href="#temperature-chart" class="nav-link">
+                    <span>▥</span> Charts
+                </a>
+
+                <a href="#weekly-forecast" class="nav-link">
+                    <span>♡</span> Saved Locations
+                </a>
+
+                <a href="#weekly-forecast" class="nav-link">
+                    <span>▦</span> Calendar
+                </a>
+
+                <a href="#weather-details" class="nav-link">
+                    <span>♧</span> Air Quality
+                </a>
+
+                <a href="#settings" class="nav-link">
+                    <span>⚙</span> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <h3>Stay Prepared</h3>
+                <p>Stay Safe 💜</p>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content" id="dashboard">
+
+            <!-- TOP BAR -->
+            <header class="topbar">
+
+                <div class="location-heading">
+                    <span>⌖</span>
+                    <h2 id="header-city">New York</h2>
+                    <span class="location-country" id="header-country">US</span>
+                </div>
+
+                <form class="search-form" id="search-form">
+                    <input
+                        type="text"
+                        id="city-input"
+                        placeholder="Search location, city, postal code or place..."
+                        autocomplete="off"
+                        aria-label="Search for a city"
+                    >
+                    <button type="submit" id="search-button" aria-label="Search">
+                        ⌕
+                    </button>
+                </form>
+
+                <div class="topbar-actions">
+
+                    <div class="forecast-tabs">
+                        <button type="button" class="tab-btn">Daily</button>
+                        <button type="button" class="tab-btn selected">Weekly</button>
+                        <button type="button" class="tab-btn">Monthly</button>
+                    </div>
+
+                    <button class="theme-toggle" id="theme-toggle" type="button">
+                        <span id="theme-label">Dark</span>
+                        <span id="theme-icon">☾</span>
+                    </button>
+
+                    <button class="notification-btn" type="button" aria-label="Notifications">
+                        ♧
+                    </button>
+
+                    <div class="profile-icon">W</div>
+
+                </div>
+
+            </header>
+
+
+            <!-- STATUS MESSAGE -->
+            <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+
+
+            <!-- DASHBOARD GRID -->
+            <section class="dashboard-grid">
+
+                <!-- LEFT CONTENT -->
+                <div class="left-column">
+
+                    <!-- CURRENT WEATHER CARD -->
+                    <section class="weather-card current-weather">
+
+                        <div class="current-weather-info">
+
+                            <div class="weather-illustration" id="current-icon">
+                                🌤️
+                            </div>
+
+                            <h1 id="current-temperature">--°C</h1>
+
+                            <h2 id="current-city">New York, US</h2>
+
+                            <p class="weather-description" id="weather-description">
+                                Loading weather...
+                            </p>
+
+                            <p class="feels-like">
+                                ≋ <span>Real feel</span>
+                                <strong id="feels-like">--°C</strong>
+                            </p>
+
+                            <div class="date-time">
+                                <p>▦ <span id="current-date">--</span></p>
+                                <p>◷ <span id="current-time">--</span></p>
+                            </div>
+
+                        </div>
+
+
+                        <!-- TEMPERATURE CHART -->
+                        <div class="temperature-section" id="temperature-chart">
+
+                            <h2>Temperature</h2>
+
+                            <div class="chart-container">
+                                <div class="chart-y-labels">
+                                    <span>--°</span>
+                                    <span>--°</span>
+                                    <span>--°</span>
+                                </div>
+
+                                <svg
+                                    class="temperature-svg"
+                                    id="temperature-svg"
+                                    viewBox="0 0 400 170"
+                                    preserveAspectRatio="none"
+                                    role="img"
+                                    aria-label="Temperature trend chart"
+                                >
+                                    <defs>
+                                        <linearGradient id="chart-gradient" x1="0" y1="0" x2="0" y2="1">
+                                            <stop offset="0%" stop-color="#9872ff" stop-opacity="0.55"/>
+                                            <stop offset="100%" stop-color="#9872ff" stop-opacity="0.02"/>
+                                        </linearGradient>
+                                    </defs>
+
+                                    <path
+                                        id="chart-area"
+                                        d="M 10 120 L 65 95 L 120 105 L 175 65 L 230 82 L 285 45 L 340 85 L 390 100 L 390 165 L 10 165 Z"
+                                        fill="url(#chart-gradient)"
+                                    />
+
+                                    <path
+                                        id="chart-line"
+                                        d="M 10 120 L 65 95 L 120 105 L 175 65 L 230 82 L 285 45 L 340 85 L 390 100"
+                                        fill="none"
+                                        stroke="#a77aff"
+                                        stroke-width="3"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                    />
+                                </svg>
+                            </div>
+
+                            <div class="chart-periods">
+                                <div>
+                                    <span>Morning</span>
+                                    <strong id="morning-temp">--°</strong>
+                                </div>
+
+                                <div>
+                                    <span>Afternoon</span>
+                                    <strong id="afternoon-temp">--°</strong>
+                                </div>
+
+                                <div>
+                                    <span>Evening</span>
+                                    <strong id="evening-temp">--°</strong>
+                                </div>
+
+                                <div>
+                                    <span>Night</span>
+                                    <strong id="night-temp">--°</strong>
+                                </div>
+                            </div>
+
+                            <div class="weather-extra-info">
+                                <span>◉ <strong id="current-pressure">-- hPa</strong></span>
+                                <span>≋ <strong id="current-humidity">--%</strong></span>
+                                <span>⌁ <strong id="current-wind">-- km/h</strong></span>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- WEATHER DETAILS -->
+                    <section class="weather-details-grid" id="weather-details">
+
+                        <!-- WIND -->
+                        <article class="weather-card detail-card">
+                            <div class="card-heading">
+                                <h3>≋ Wind</h3>
+                                <span class="condition-badge" id="wind-status">--</span>
+                            </div>
+
+                            <div class="wind-chart">
+                                <svg viewBox="0 0 300 75" preserveAspectRatio="none">
+                                    <path
+                                        d="M 5 55 C 35 10, 55 65, 90 30 S 140 65, 175 23 S 230 45, 295 18"
+                                        fill="none"
+                                        stroke="#a77aff"
+                                        stroke-width="3"
+                                        stroke-linecap="round"
+                                    />
+                                </svg>
+                            </div>
+
+                            <h2 id="wind-speed">-- km/h</h2>
+                        </article>
+
+
+                        <!-- RAIN CHANCE -->
+                        <article class="weather-card detail-card">
+                            <div class="card-heading">
+                                <h3>☼ Rain chance</h3>
+                                <span class="condition-badge" id="rain-status">--</span>
+                            </div>
+
+                            <div class="circular-info rain-circle">
+                                <div class="circle-value" id="rain-chance">--%</div>
+                            </div>
+                        </article>
+
+
+                        <!-- UV INDEX -->
+                        <article class="weather-card detail-card">
+                            <div class="card-heading">
+                                <h3>☀ UV index</h3>
+                                <span class="condition-badge" id="uv-status">--</span>
+                            </div>
+
+                            <div class="circular-info uv-circle">
+                                <div class="circle-value" id="uv-index">--</div>
+                            </div>
+                        </article>
+
+
+                        <!-- CLOUD COVER -->
+                        <article class="weather-card detail-card">
+                            <div class="card-heading">
+                                <h3>☁ Cloud cover</h3>
+                                <span class="condition-badge" id="cloud-status">--</span>
+                            </div>
+
+                            <div class="circular-info cloud-circle">
+                                <div class="circle-value" id="cloud-cover">--%</div>
+                            </div>
+                        </article>
+
+                    </section>
+
+                </div>
+
+
+                <!-- RIGHT COLUMN: WEEKLY FORECAST -->
+                <aside class="weather-card forecast-panel" id="weekly-forecast">
+
+                    <div class="forecast-heading">
+                        <button type="button" aria-label="Previous forecast">‹</button>
+                        <h2>This week</h2>
+                        <button type="button" aria-label="Next forecast">›</button>
+                    </div>
+
+
+                    <!-- HOURLY FORECAST -->
+                    <h3 class="forecast-subtitle">Today</h3>
+
+                    <div class="hourly-forecast" id="hourly-forecast">
+
+                        <div class="hourly-card">
+                            <span>Now</span>
+                            <div class="forecast-icon">☀️</div>
+                            <strong>--°C</strong>
+                        </div>
+
+                        <div class="hourly-card">
+                            <span>--</span>
+                            <div class="forecast-icon">🌤️</div>
+                            <strong>--°C</strong>
+                        </div>
+
+                        <div class="hourly-card">
+                            <span>--</span>
+                            <div class="forecast-icon">☁️</div>
+                            <strong>--°C</strong>
+                        </div>
+
+                        <div class="hourly-card">
+                            <span>--</span>
+                            <div class="forecast-icon">🌧️</div>
+                            <strong>--°C</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- FIVE-DAY FORECAST -->
+                    <div class="forecast-list" id="forecast-list">
+
+                        <div class="forecast-row">
+                            <div class="forecast-day">
+                                <h3>Tomorrow</h3>
+                                <p>--</p>
+                            </div>
+                            <div class="forecast-icon">🌤️</div>
+                            <strong>--°C</strong>
+                        </div>
+
+                        <div class="forecast-row">
+                            <div class="forecast-day">
+                                <h3>Monday</h3>
+                                <p>--</p>
+                            </div>
+                            <div class="forecast-icon">☁️</div>
+                            <strong>--°C</strong>
+                        </div>
+
+                        <div class="forecast-row">
+                            <div class="forecast-day">
+                                <h3>Tuesday</h3>
+                                <p>--</p>
+                            </div>
+                            <div class="forecast-icon">🌧️</div>
+                            <strong>--°C</strong>
+                        </div>
+
+                        <div class="forecast-row">
+                            <div class="forecast-day">
+                                <h3>Wednesday</h3>
+                                <p>--</p>
+                            </div>
+                            <div class="forecast-icon">⛈️</div>
+                            <strong>--°C</strong>
+                        </div>
+
+                        <div class="forecast-row">
+                            <div class="forecast-day">
+                                <h3>Thursday</h3>
+                                <p>--</p>
+                            </div>
+                            <div class="forecast-icon">☀️</div>
+                            <strong>--°C</strong>
+                        </div>
+
+                    </div>
+
+                </aside>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>💜 Powered by Open-Meteo API</p>
+                <p>Weather Dashboard <span>•</span> Accurate. Reliable. Real-Time.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
